@@ -1,6 +1,8 @@
 # Lean 4 formalization
 
-Target: mathlib-compatible statements of the completely-bounded Crouzeix
+> **Archived (2026-12-06 — read-only):** The completely-bounded (complete) Crouzeix inequality with sharp constant `2` has been settled and formalized in Lean 4 externally by OpenAI (`openai/math`, *"A direct proof of the complete Crouzeix inequality"*, September 26, 2026: `DirectCrouzeix.lean`, `CompleteCrouzeix.lean`, `CrouzeixHilbert.lean`). Additionally, Badea–O’Loughlin–Virtanen (`arXiv:2609.03637`) proved scalar COR, while Åhag–Czyż–Virtanen (`arXiv:2608.27346`) disproved abstract complete COR for general operator algebras. The `sorry` targets in this directory are preserved unchanged as historical August 2026 artifacts.
+
+Target (historical): mathlib-compatible statements of the completely-bounded Crouzeix
 conjecture and related special-class results.
 
 ## Pin
@@ -41,7 +43,7 @@ Proved (elementary, no dilation theory):
 - `COR.cor_quartic_bound` — `κ⁴ ≤ 2κ³ + κ² ⇒ κ ≤ 1+√2` (complete 1+√2 algebra)
 - `COR.evalMatrixPoly_linear`, `evalMatrixPoly_const_mul`, `evalMatrixPoly_zIk`
 
-Open / `sorry` (do **not** treat as theorems):
+Open / `sorry` in this archived repo (preserved historical targets; concrete complete constant-2 statements are settled externally in `openai/math`, while abstract complete COR is refuted in `arXiv:2608.27346`):
 - `completely_bounded_crouzeix_conjecture` / `COR.cor_conjecture_cb_two`
 - `COR.complete_crouzeix_palencia` — 1+√2 for the matrix calculus; missing Φ and α
 - `disk_is_complete_two_spectral`

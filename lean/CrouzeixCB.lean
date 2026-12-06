@@ -1,10 +1,11 @@
 /-
-  Completely-bounded Crouzeix conjecture (open) and the first special class.
+  Completely-bounded Crouzeix conjecture (settled externally Sep 2026;
+  preserved here as an archived artifact) and the first special class.
 
   Companion files:
   * `NilpotentShift.lean` — 2×2 nilpotent sharpness (scalar ratio of z is 2).
   * `NilpotentShift3.lean` — `W(S₃) =` closed disk of radius `cos(π/4)`.
-  * `CrouzeixCOR.lean` — COR 1+√2 quartic (sorry-free) and open cb=2 target.
+  * `CrouzeixCOR.lean` — COR 1+√2 quartic (sorry-free) and historical cb=2 target.
 -/
 
 import Mathlib
@@ -14,11 +15,17 @@ open scoped BigOperators Kronecker
 open Matrix Complex
 
 /-!
-# Completely-bounded Crouzeix
+# Completely-bounded Crouzeix (Archived 2026-12-06)
 
 The ordinary (scalar) Crouzeix theorem is settled (constant 2: Jin, July 2026;
-Lorist–Schwenninger, arXiv:2608.03841). The completely-bounded analogue with
-the same constant remains open.
+Lorist–Schwenninger, arXiv:2608.03841). As of September 26, 2026, the
+completely-bounded (complete) analogue with sharp constant 2 is also settled
+and Lean 4 formalized externally by OpenAI (`openai/math`, *"A direct proof of
+the complete Crouzeix inequality"*), and dimension ≤ 3 was independently
+settled by Åhag–Czyż–Virtanen (`arXiv:2608.27346`).
+
+The `sorry` statements in this file are preserved as historical August 2026
+artifacts; see `docs/notes/2026-12-06-archive-closeout.md`.
 
 ## Status of the first special class
 
@@ -87,19 +94,20 @@ def evalMatrixPoly {k n : Type*} [Fintype k] [Fintype n] [DecidableEq k] [Decida
     (F : List (Matrix k k ℂ)) (A : Matrix n n ℂ) : Matrix (k × n) (k × n) ℂ :=
   evalMatrixPoly.go A F 1
 
-/-- Completely-bounded Crouzeix conjecture (open).
+/-- Completely-bounded Crouzeix theorem (settled externally Sep 2026).
 
   Informal statement: for every square matrix `A` and every matrix-valued
   polynomial `F`,
   `‖F(A)‖ ≤ 2 · sup_{z ∈ W(A)} ‖F(z)‖`.
 
-  The proposition below is a named open goal, not a claim of proof. -/
+  Historical August 2026 goal preserved with `sorry`; proved and Lean-formalized
+  externally in `openai/math` (Sep 26, 2026). -/
 theorem completely_bounded_crouzeix_conjecture
     {n k : Type*} [Fintype n] [Fintype k] [DecidableEq n] [DecidableEq k]
     (A : Matrix n n ℂ) (F : List (Matrix k k ℂ)) :
     opNorm (evalMatrixPoly F A) ≤
       2 * sSup ((fun z => opNorm (evalMatrixPolyAt F z)) '' numericalRange A) := by
-  sorry -- open: universal completely-bounded Crouzeix with constant 2
+  sorry -- archived artifact: settled externally in openai/math (Sep 26, 2026)
 
 /-- Classical disk theorem (not yet formalized).
 
@@ -132,23 +140,25 @@ theorem cb_for_nilpotent_shifts
         numericalRange (jordanNilpotent n)) := by
   sorry -- conditional on disk_is_complete_two_spectral + W(S_n) = disk
 
-/-- Open special-class statement: completely-bounded Crouzeix with constant 2
-    for every perturbation `S_n + ε E` of a nilpotent Jordan block.
+/-- Historical special-class statement: completely-bounded Crouzeix with
+    constant 2 for every perturbation `S_n + ε E` of a nilpotent Jordan block.
 
     `W(S_n + ε E)` is not a disk in general, so the classical disk theorem
-    does not apply. No proof is claimed. -/
+    does not apply. Now subsumed by the universal complete Crouzeix theorem
+    (`openai/math`, Sep 26, 2026). Preserved as an archived artifact. -/
 theorem cb_for_perturbed_nilpotent
     {n : ℕ} (ε : ℝ) (E : Matrix (Fin n) (Fin n) ℂ)
     {k : ℕ} (F : List (Matrix (Fin k) (Fin k) ℂ)) :
     opNorm (evalMatrixPoly F (jordanNilpotent n + ε • E)) ≤
       2 * sSup ((fun z => opNorm (evalMatrixPolyAt F z)) ''
         numericalRange (jordanNilpotent n + ε • E)) := by
-  sorry -- open: first genuinely non-disk special class
+  sorry -- archived artifact: subsumed by universal complete theorem (Sep 2026)
 
-/-- Next special-class target: weighted shifts (transport-like).
+/-- Historical special-class target: weighted shifts (transport-like).
 
   Typical numerical ranges are elliptical or more complicated, not disks.
-  Models directed coupling in CEM Jacobians. -/
+  Models directed coupling in CEM Jacobians. Now subsumed by the universal
+  complete Crouzeix theorem (`openai/math`, Sep 26, 2026). -/
 theorem cb_for_weighted_shifts
     {n : ℕ} (weights : Fin n → ℂ)
     {k : Type*} [Fintype k] [DecidableEq k] [DecidableEq (Fin n)]
@@ -157,6 +167,6 @@ theorem cb_for_weighted_shifts
       Matrix.of fun i j => if (j : ℕ) = (i : ℕ) + 1 then weights i else 0
     opNorm (evalMatrixPoly F A) ≤
       2 * sSup ((fun z => opNorm (evalMatrixPolyAt F z)) '' numericalRange A) := by
-  sorry -- open: weighted-shift campaign, not this session
+  sorry -- archived artifact: subsumed by universal complete theorem (Sep 2026)
 
 end CrouzeixCB

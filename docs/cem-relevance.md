@@ -7,7 +7,33 @@
 
 Any settled lemma is documented with a short “how to cite / use” note so CEM agents can optionally apply it.
 
-## How to cite / use (2026-08-16)
+## How to cite / use (2026-12-06 archive update)
+
+- **Complete (matrix-valued / MIMO) constant 2 (universal, settled).**
+  CEM evaluation pipelines may now cite the **complete** Crouzeix inequality
+  at sharp constant `2`:
+  `‖F(A)‖ ≤ 2 sup_{z ∈ W(A)} ‖F(z)‖` for any matrix or bounded Hilbert-space
+  operator `A` and any matrix-valued polynomial or analytic `F` near the
+  closure of `W(A)`.
+  - Citations: OpenAI (`openai/math`, *"A direct proof of the complete Crouzeix inequality"*, September 26, 2026, Lean 4 verified across arbitrary dimensions); Per Åhag, Rafał Czyż, and Jani Virtanen (`arXiv:2608.27346`, August 2026, dimension `≤ 3`).
+- **Practical applicability guide for CEM operators.**
+  - **Normal / symmetric operators** (e.g., pure Torquon-GB stiffness matrices):
+    the spectral theorem already gives constant `1`; Crouzeix's constant `2`
+    is unnecessary there.
+  - **Non-normal operators & MIMO transfers** (e.g., damped/gyroscopic
+    dynamics, asymmetric coupled Jacobians, Krylov/GMRES residual polynomials,
+    matrix-valued transfer functions `F(A)`): complete Crouzeix gives a
+    rigorous universal constant `2`.
+  - **Worst-case tolerance envelopes without Monte Carlo:** if tolerances or
+    model perturbations satisfy `‖ΔA‖ ≤ δ`, then `W(A + ΔA) ⊆ W(A) + B(0, δ)`.
+    Because `F` is analytic, the maximum modulus over `W(A) + B(0, δ)` occurs
+    on its boundary. **Important numerical caveat:** an *inner* Johnson
+    polygon (like the scout in `numerical/ratio_harness.py`) can
+    underestimate `sup_{W(A)} ‖F‖`; certified upper bounds must intersect
+    supporting half-planes `Re(e^{-iθ} z) ≤ λ_max(Re(e^{-iθ} A)) + ε` to
+    construct an **outer** polygon enclosing `W(A)` before expanding by `δ`.
+
+## How to cite / use (2026-08-16 historical notes)
 
 - **Scalar constant 2 (universal).** Already settled. CEM evaluation
   pipelines may use `‖f(A)‖ ≤ 2 ‖f‖_{W(A)}` for any matrix function
